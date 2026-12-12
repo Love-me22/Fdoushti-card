@@ -1,2 +1,0 @@
-# Fdoushti-card
-Love
