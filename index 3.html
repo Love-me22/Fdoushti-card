@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قصر أميرتي الغالية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap');
+:root{
+  --gold:#f2d184;
+  --gold-soft:#d6b263;
+  --plum:#2c0d1b;
+  --rose:#ff85a6;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  color:#fff6ea;
+  font-family:'Cairo',sans-serif;
+  background:
+    radial-gradient(circle at 50% 0%, #5c1732 0%, #210b16 52%, #09060b 100%);
+  overflow-x:hidden;
+}
+.screen{
+  display:none;
+  min-height:100vh;
+  padding:34px 16px;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+}
+.screen.active{
+  display:flex;
+  animation:fadeUp .75s ease;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.tag{
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:12px;
+}
+h1,h2{
+  font-family:'Amiri',serif;
+  color:var(--gold);
+  text-shadow:0 0 24px rgba(242,209,132,.35);
+  margin:10px 0;
+}
+h1{font-size:clamp(38px,9vw,68px)}
+h2{font-size:clamp(28px,6.5vw,44px)}
+p{line-height:2;margin:10px 0}
+.divider{
+  color:var(--gold);
+  font-size:24px;
+  margin:12px 0;
+}
+.card{
+  width:min(100%,640px);
+  padding:28px 22px;
+  border:1px solid rgba(242,209,132,.55);
+  border-radius:24px;
+  background:linear-gradient(155deg,rgba(68,21,43,.92),rgba(20,10,18,.96));
+  box-shadow:0 18px 55px rgba(0,0,0,.65),inset 0 0 28px rgba(242,209,132,.06);
+}
+.song-box{
+  width:min(100%,640px);
+  margin:18px 0 6px;
+  padding:20px 18px;
+  border:1px solid rgba(242,209,132,.55);
+  border-radius:22px;
+  background:linear-gradient(155deg,rgba(68,21,43,.85),rgba(20,10,18,.92));
+  box-shadow:0 14px 40px rgba(0,0,0,.55);
+}
+.song-title{
+  font-size:19px;
+  font-weight:700;
+  color:var(--gold);
+  margin:0 0 4px;
+}
+.song-sub{
+  font-size:14px;
+  color:#f5e4c8;
+  margin:0 0 14px;
+}
+.video-wrap{
+  width:100%;
+  aspect-ratio:16/9;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid rgba(242,209,132,.4);
+  background:#000;
+}
+.video-wrap iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
+.icon-hero{
+  font-size:76px;
+  filter:drop-shadow(0 0 20px rgba(242,209,132,.5));
+  margin-bottom:6px;
+}
+button{
+  font-family:inherit;
+  cursor:pointer;
+  transition:transform .18s ease,box-shadow .2s ease;
+}
+button:active{transform:scale(.97)}
+.btn{
+  border:1px solid #ffe4a3;
+  border-radius:40px;
+  padding:12px 26px;
+  margin:8px 5px;
+  background:linear-gradient(135deg,#f5dfa3,#bd8e3c);
+  color:#27110b;
+  font-size:15px;
+  font-weight:900;
+  box-shadow:0 6px 20px rgba(189,142,60,.25);
+}
+.btn.outline{
+  background:rgba(20,10,18,.8);
+  color:var(--gold);
+}
+.btn.selected{
+  background:linear-gradient(135deg,#fff0c2,#e0b052);
+  box-shadow:0 0 22px rgba(242,209,132,.55);
+}
+input{
+  display:block;
+  width:min(100%,310px);
+  margin:16px auto;
+  padding:13px 16px;
+  border:1px solid var(--gold);
+  border-radius:14px;
+  background:#140a11;
+  color:#fff;
+  font:inherit;
+  text-align:center;
+  outline:none;
+}
+input:focus{
+  box-shadow:0 0 15px rgba(242,209,132,.35);
+}
+.msg{
+  color:var(--gold);
+  min-height:32px;
+  font-weight:600;
+}
+.parchment{
+  background:#f4e3be;
+  color:#3f1626;
+  padding:28px 24px;
+  border-radius:12px;
+  font-family:'Amiri',serif;
+  font-size:21px;
+  line-height:2.05;
+  text-align:right;
+  box-shadow:0 10px 35px rgba(0,0,0,.45);
+}
+.crown-heart{
+  font-size:92px;
+  color:var(--rose);
+  filter:drop-shadow(0 0 24px rgba(255,133,166,.7));
+  animation:pulse 1.35s infinite;
+}
+@keyframes pulse{
+  50%{transform:scale(1.14)}
+}
+.star{
+  position:fixed;
+  color:#f5d991;
+  pointer-events:none;
+  animation:twinkle 2.6s infinite alternate;
+}
+@keyframes twinkle{
+  to{opacity:.15;transform:scale(.55)}
+}
+footer{
+  font-size:12px;
+  color:var(--gold-soft);
+  margin-top:24px;
+}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<!-- 1: بوابة القصر -->
+<section class="screen active" id="s1">
+  <div class="tag">ROYAL INVITATION</div>
+  <div class="divider">✦ ─── ♛ ─── ✦</div>
+  <div class="icon-hero">♛</div>
+  <h1>قصر أميرتي الغالية</h1>
+  <p>رحلة صغيرة صُنعت بعناية من أجلكِ،<br>
+  خطوة بخطوة حتى نصل إلى المفاجأة الأخيرة.</p>
+
+  <div class="song-box">
+    <p class="song-title">🎶 جن جنوني ✨</p>
+    <p class="song-sub">مهداة لعيون أميرتي المدللة 💖👑</p>
+    <div class="video-wrap">
+      <iframe
+        id="ytSong"
+        src="https://www.youtube.com/embed/6-WxgH-bsDE?autoplay=1&loop=1&playlist=6-WxgH-bsDE&rel=0"
+        title="شو هالحلا - الوليد الحلاني"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <p>أمامكِ بوابة ملكية واختباران خفيفان<br>هل أنتِ مستعدة لتبدئي الحكاية؟</p>
+    <button class="btn" onclick="startAndGo()">ادخلي القصر ✨</button>
+  </div>
+  <footer>صُنع بحب واهتمام خاص</footer>
+</section>
+
+<!-- 2: اللغز الأول -->
+<section class="screen" id="s2">
+  <div class="tag">FIRST RIDDLE</div>
+  <h2>مفتاح البداية</h2>
+  <div class="card">
+    <div class="icon-hero">🗝️</div>
+    <p><b>ما الشيء الذي يزداد كلما تقاسمناه مع من نحب؟</b></p>
+    <input id="q1" placeholder="اكتبي إجابتكِ هنا" onkeydown="if(event.key==='Enter')solve1()">
+    <button class="btn" onclick="solve1()">تحققي من الإجابة</button>
+    <button class="btn outline" onclick="hint1()">تلميح</button>
+    <div class="msg" id="m1"></div>
+  </div>
+</section>
+
+<!-- 3: اللغز الثاني -->
+<section class="screen" id="s3">
+  <div class="tag">SECOND RIDDLE</div>
+  <h2>السر الذهبي</h2>
+  <div class="card">
+    <div class="icon-hero">🕯️</div>
+    <p><b>أضيء غرفتكِ دون أن أحتاج كهرباء، وأبقى دافئاً في قلوب من يصدقون... فمن أكون؟</b></p>
+    <input id="q2" placeholder="اكتبي إجابتكِ هنا" onkeydown="if(event.key==='Enter')solve2()">
+    <button class="btn" onclick="solve2()">افتحي الباب</button>
+    <button class="btn outline" onclick="hint2()">تلميح</button>
+    <div class="msg" id="m2"></div>
+  </div>
+</section>
+
+<!-- 4: واحة الاختيارات -->
+<section class="screen" id="s4">
+  <div class="tag">ROYAL WISHES</div>
+  <h2>واحة الأمنيات</h2>
+  <div class="card">
+    <div class="icon-hero">🌸</div>
+    <p>اختاري أكثر شيء تتمنينه في أيامكِ القادمة:</p>
+    <div>
+      <button class="btn outline wish-opt" onclick="pickWish(this,'راحة البال والطمأنينة')">🕊️ راحة البال</button>
+      <button class="btn outline wish-opt" onclick="pickWish(this,'تحقيق كل ما يخطر ببالكِ')">🌟 تحقيق الأحلام</button>
+      <button class="btn outline wish-opt" onclick="pickWish(this,'ضحكات صادقة وأيام خفيفة')">💛 أيام جميلة</button>
+    </div>
+    <div class="msg" id="wishOut"></div>
+    <button class="btn" onclick="go(5)">انتقلي إلى الرسالة 📜</button>
+  </div>
+</section>
+
+<!-- 5: الرسالة -->
+<section class="screen" id="s5">
+  <div class="tag">A SPECIAL LETTER</div>
+  <h2>رسالة من القلب</h2>
+  <div class="card">
+    <div class="parchment">
+      إلى أميرتي الغالية...
+      <br><br>
+      أردتُ أن أصنع لكِ مساحة مختلفة قليلاً، فيها لمسة دافئة وحكاية تمشين فيها خطوة بخطوة لتصلي إلى نهايتها.
+      <br><br>
+      أتمنى أن تبقى أيامكِ مليئة بالسكينة، وأن يرزقكِ الله فرحاً يشبه قلبكِ الطيب، وأن تقتربي دائماً من كل حلم جميل تسعين إليه.
+      <br><br>
+      وجودكِ يضيف معنى لطيفاً للتفاصيل الصغيرة، ومهما مرّ الوقت ستظلين شخصاً مميزاً له مكانة خاصة.
+      <br><br>
+      مع أطيب الدعوات وأجمل الأمنيات دائماً ♡
+    </div>
+    <button class="btn" onclick="go(6)">افتحي الصندوق الأخير 🎁</button>
+  </div>
+</section>
+
+<!-- 6: الصندوق الأخير -->
+<section class="screen" id="s6">
+  <div class="tag">FINAL SURPRISE</div>
+  <h2>الصندوق الملكي</h2>
+  <div class="card">
+    <div style="font-size:86px" id="chestIcon">🎁</div>
+    <p>وصلتِ إلى نهاية الرحلة... اضغطي لفتح الصندوق.</p>
+    <button class="btn" onclick="openChest()">افتحي الصندوق ✨</button>
+    <div id="finale" style="display:none;margin-top:16px">
+      <div class="crown-heart">♥</div>
+      <h2>أجمل تاج لأجمل أميرة</h2>
+      <p id="personalWish" style="color:var(--gold)"></p>
+      <p>كل لحظة حلوة تمر عليكِ هي مكسب حقيقي،<br>
+      وكل أمنية تتحقق لكِ هي فرحة كبيرة.</p>
+      <h2>دمتِ بخير وسعادة دائمة ♡</h2>
+      <button class="btn outline" onclick="go(1)">إعادة الرحلة من البداية</button>
+    </div>
+  </div>
+</section>
+
+<script>
+let selectedWishText = '';
+
+function normalize(str){
+  return str
+    .trim()
+    .toLowerCase()
+    .replace(/[أإآ]/g,'ا')
+    .replace(/ة/g,'ه')
+    .replace(/ى/g,'ي')
+    .replace(/[ً-ٟ]/g,'');
+}
+
+function go(num){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('s' + num).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function startAndGo(){
+  go(2);
+}
+
+function solve1(){
+  const val = normalize(document.getElementById('q1').value);
+  const ok = ['حب','الحب','محبه','المحبه','موده','الموده','سعاده','السعاده','فرح','الفرح'];
+  if(ok.includes(val)){
+    document.getElementById('m1').textContent = 'أحسنتِ! الباب التالي يُفتح لكِ...';
+    setTimeout(() => go(3), 500);
+  }else{
+    document.getElementById('m1').textContent = 'مو بالضبط، جرّبي مرة ثانية أو اضغطي تلميح ♡';
+  }
+}
+
+function hint1(){
+  document.getElementById('m1').textContent = 'تلميح: شعور جميل يكبر كلما أعطيناه ♡';
+}
+
+function solve2(){
+  const val = normalize(document.getElementById('q2').value);
+  const ok = ['شمعه','الشمعه','نور','النور','ضوء','الضوء','امل','الامل','دفء','الدفء'];
+  if(ok.includes(val)){
+    document.getElementById('m2').textContent = 'إجابة موفقة! ننتقل إلى واحة الأمنيات...';
+    setTimeout(() => go(4), 500);
+  }else{
+    document.getElementById('m2').textContent = 'قريبة! فكري بشيء يعطي نوراً أو دفئاً ♡';
+  }
+}
+
+function hint2(){
+  document.getElementById('m2').textContent = 'تلميح: يبدأ بحرف الشين أو النون (شمعة / نور) ♡';
+}
+
+function pickWish(btn, text){
+  document.querySelectorAll('.wish-opt').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  selectedWishText = text;
+  document.getElementById('wishOut').textContent = 'تم اختيار أمنيتكِ: ' + text + ' ♡';
+}
+
+function openChest(){
+  document.getElementById('chestIcon').textContent = '👑';
+  document.getElementById('finale').style.display = 'block';
+  const wishEl = document.getElementById('personalWish');
+  wishEl.textContent = selectedWishText
+    ? 'أمنيتكِ التي اخترتها: ' + selectedWishText + ' — عساها تتحقق قريباً.'
+    : 'عسى أيامكِ القادمة مليئة بكل ما يسعدكِ.';
+  confettiBurst();
+}
+
+function confettiBurst(){
+  const glyphs = ['✨','💛','🌸','♡','✦'];
+  for(let i=0;i<42;i++){
+    const el = document.createElement('span');
+    el.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+    el.style.position = 'fixed';
+    el.style.left = (Math.random()*100) + 'vw';
+    el.style.top = '-24px';
+    el.style.fontSize = (16 + Math.random()*18) + 'px';
+    el.style.zIndex = '25';
+    el.style.pointerEvents = 'none';
+    document.body.appendChild(el);
+    const drift = (Math.random() - 0.5) * 140;
+    el.animate([
+      {transform:'translate(0,0) rotate(0deg)', opacity:1},
+      {transform:`translate(${drift}px,100vh) rotate(240deg)`, opacity:0}
+    ],{
+      duration: 2600 + Math.random()*1800,
+      easing: 'ease-in'
+    });
+    setTimeout(() => el.remove(), 4800);
+  }
+}
+
+for(let i=0;i<36;i++){
+  const star = document.createElement('span');
+  star.className = 'star';
+  star.textContent = '✦';
+  star.style.left = (Math.random()*100) + 'vw';
+  star.style.top = (Math.random()*100) + 'vh';
+  star.style.fontSize = (8 + Math.random()*11) + 'px';
+  star.style.animationDelay = (Math.random()*3) + 's';
+  document.getElementById('stars').appendChild(star);
+}
+</script>
+</body>
+</html>
