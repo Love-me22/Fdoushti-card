@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مملكة أميرتي المدلّلة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700;900&display=swap');
+:root{--gold:#f0d28b;--wine:#57162e;--pink:#f4a5bb}
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;color:#fff3e3;
+ font-family:Cairo,sans-serif;
+ background:radial-gradient(ellipse at top,#57182f,#1b0b15 55%,#080609);
+ overflow-x:hidden
+}
+.screen{display:none;min-height:100vh;padding:30px 16px;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.screen.active{display:flex;animation:fade .7s}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+h1,h2{font-family:Amiri,serif;color:var(--gold);text-shadow:0 0 20px #e8bd6555}
+h1{font-size:clamp(40px,9vw,70px);margin:10px}
+h2{font-size:clamp(30px,7vw,46px)}
+p{line-height:2}
+.small{letter-spacing:4px;color:var(--gold);font-size:12px}
+.panel{width:min(100%,620px);padding:28px 20px;border:1px solid #d8b56d99;border-radius:22px;background:linear-gradient(145deg,#42172aee,#160c14ee);box-shadow:0 15px 55px #0008}
+.crown{font-size:82px;filter:drop-shadow(0 0 22px #f0d28b)}
+.ornament{color:var(--gold);font-size:26px;margin:15px}
+button{font-family:inherit;cursor:pointer}
+.btn{border:1px solid #ffdf9b;border-radius:40px;padding:13px 27px;margin:10px 4px;background:linear-gradient(130deg,#f4dfa3,#b88b39);color:#29130d;font-size:15px;font-weight:900}
+.btn:active{transform:scale(.97)}
+.ghost{background:transparent;color:var(--gold)}
+input{display:block;width:min(100%,300px);margin:15px auto;padding:14px;border:1px solid var(--gold);border-radius:12px;background:#170d13;color:white;font:inherit;text-align:center}
+.feedback{color:var(--gold);min-height:30px}
+.book{background:#f2dfb7;color:#481b2a;padding:27px 22px;border-radius:9px;font-family:Amiri,serif;font-size:21px;line-height:2;text-align:right}
+.heart{font-size:100px;color:#ff7197;filter:drop-shadow(0 0 24px #ff7197);animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+#musicButton{position:fixed;left:12px;bottom:12px;z-index:10}
+.star{position:fixed;color:#f5d991;pointer-events:none;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+footer{font-size:12px;color:#c7a96e;margin-top:25px}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<button class="btn ghost" id="musicButton" onclick="music()">♫ الموسيقى</button>
+<iframe id="musicPlayer" width="0" height="0"
+src="https://www.youtube-nocookie.com/embed/6-WxgH-bsDE?enablejsapi=1"
+allow="autoplay; encrypted-media" style="position:fixed;opacity:0;pointer-events:none"></iframe>
+
+<section class="screen active" id="s1">
+ <div class="small">THE KINGDOM OF MY PRINCESS</div>
+ <div class="ornament">✧ ─── ♛ ─── ✧</div>
+ <div class="crown">♛</div>
+ <h1>مملكة أميرتي المدلّلة</h1>
+ <p>في عالم بعيد توجد مملكة استثنائية<br>لا تشبه أي مملكة أخرى<br>لأن ملكتها أنتِ وحدكِ.</p>
+ <div class="panel">
+  <p>وصلتكِ دعوة ملكية خاصة<br>هل أنتِ مستعدة للدخول؟</p>
+  <button class="btn" onclick="go(2)">افتحي بوابة القصر ✨</button>
+ </div>
+ <footer>صُنعت بكل الحب من أجلكِ</footer>
+</section>
+
+<section class="screen" id="s2">
+ <div class="small">THE FIRST ROYAL TEST</div>
+ <h2>المفتاح الأول</h2>
+ <div class="panel">
+  <div class="crown">🔑</div>
+  <p>ما الشيء الذي كلما أعطيناه للآخرين ازداد لدينا؟</p>
+  <input id="a1" placeholder="اكتبي الإجابة">
+  <button class="btn" onclick="check1()">تحققي من الإجابة</button>
+  <div class="feedback" id="f1"></div>
+ </div>
+</section>
+
+<section class="screen" id="s3">
+ <div class="small">THE SECOND ROYAL TEST</div>
+ <h2>الباب الذهبي</h2>
+ <div class="panel">
+  <div class="crown">✨</div>
+  <p>شيء لا يُشترى بالذهب<br>ولا يُقاس بالوقت<br>ويجعل الحياة أجمل... ما هو؟</p>
+  <input id="a2" placeholder="اكتبي الإجابة">
+  <button class="btn" onclick="check2()">افتحي الباب</button>
+  <div class="feedback" id="f2"></div>
+ </div>
+</section>
+
+<section class="screen" id="s4">
+ <div class="small">THE ROYAL GARDEN</div>
+ <h2>حديقة الأمنيات</h2>
+ <div class="panel">
+  <div class="crown">🌹</div>
+  <p>قبل أن تكملي رحلتكِ، اختاري أمنية من أمنيات المملكة:</p>
+  <button class="btn" onclick="wish('السعادة')">🌟 السعادة</button>
+  <button class="btn" onclick="wish('تحقيق الأحلام')">✨ تحقيق الأحلام</button>
+  <button class="btn" onclick="wish('أيام جميلة')">🌷 أيام جميلة</button>
+  <p class="feedback" id="wish"></p>
+  <button class="btn" onclick="go(5)">تابعي إلى المكتبة الملكية</button>
+ </div>
+</section>
+
+<section class="screen" id="s5">
+ <div class="small">A LETTER FROM THE HEART</div>
+ <h2>رسالة إلى أميرتي</h2>
+ <div class="panel">
+  <div class="book">
+   إلى أميرتي المدلّلة...
+
+   <br><br>
+   في يوم ميلادكِ، أتمنى أن تصلكِ كل الأمنيات الجميلة التي تستحقينها.
+
+   <br><br>
+   أتمنى أن تكون سنتكِ الجديدة مليئة بالضحكات واللحظات التي لا تُنسى، وأن تقترب أحلامكِ منكِ يوماً بعد يوم.
+
+   <br><br>
+   لا تنسي أبداً أنكِ شخص مميز، وأنكِ تستحقين الفرح والنجاح وكل الأشياء الجميلة.
+
+   <br><br>
+   كل عام وأنتِ بخير يا أميرتي، وكل عام وأنتِ أقرب إلى أحلامكِ.
+
+   <br><br>
+   من شخص يتمنى لكِ الخير دائماً ♡
+  </div>
+  <button class="btn" onclick="go(6)">افتحي الصندوق السري 🎁</button>
+ </div>
+</section>
+
+<section class="screen" id="s6">
+ <div class="small">THE SECRET ROYAL CHEST</div>
+ <h2>الصندوق الأخير</h2>
+ <div class="panel">
+  <div style="font-size:90px">🎁</div>
+  <p>وصلتِ إلى آخر أسرار المملكة...</p>
+  <button class="btn" onclick="reveal()">افتحي الصندوق</button>
+  <div id="secret" hidden>
+   <div class="heart">♥</div>
+   <div class="crown">👑</div>
+   <h2>تُوّجتِ ملكة المملكة</h2>
+   <h2>أميرتي المدلّلة</h2>
+   <p>هذا التاج لكِ، وهذه المملكة لكِ،<br>لأنكِ أجمل حكاية فيها.</p>
+   <p style="color:var(--gold)">
+    لو كان بإمكاني أن أهديكِ العالم، لفعلت…<br>
+    لكنني اخترت أن أصنع لكِ عالماً صغيراً،<br>
+    تكونين فيه الملكة الوحيدة.
+   </p>
+   <h2>كل عام وأنتِ بخير ♡</h2>
+   <button class="btn" onclick="go(1)">ابدئي الحكاية من جديد</button>
+  </div>
+ </div>
+</section>
+
+<script>
+function go(n){
+ document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+ document.getElementById('s'+n).classList.add('active');
+ window.scrollTo(0,0);
+}
+function check1(){
+ let a=document.getElementById('a1').value.trim();
+ if(a.includes('حب')||a.includes('محبة')) go(3);
+ else document.getElementById('f1').textContent='تلميح: شعور جميل يكبر بالمشاركة ♡';
+}
+function check2(){
+ let a=document.getElementById('a2').value.trim();
+ if(a.includes('حب')||a.includes('محبة')) go(4);
+ else document.getElementById('f2').textContent='تلميح: أجمل شعور في القلب ♡';
+}
+function wish(w){
+ document.getElementById('wish').textContent='تم تسجيل أمنيتكِ: '+w+'، وليكن القادم أجمل! ♡';
+}
+function reveal(){
+ document.getElementById('secret').hidden=false;
+ burst();
+}
+function burst(){
+ for(let i=0;i<45;i++){
+  let e=document.createElement('span');
+  e.textContent=['✨','💛','🌟','♡'][Math.floor(Math.random()*4)];
+  e.style.cssText='position:fixed;z-index:20;top:-20px;left:'+Math.random()*100+'vw;font-size:24px;pointer-events:none';
+  document.body.appendChild(e);
+  e.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(100vh)',opacity:0}],{duration:3000+Math.random()*1500});
+  setTimeout(()=>e.remove(),5000);
+ }
+}
+function music(){
+ let f=document.getElementById('musicPlayer');
+ f.src=f.src.includes('autoplay=1')
+ ? 'https://www.youtube-nocookie.com/embed/6-WxgH-bsDE?enablejsapi=1'
+ : 'https://www.youtube-nocookie.com/embed/6-WxgH-bsDE?autoplay=1&enablejsapi=1';
+}
+for(let i=0;i<35;i++){
+ let s=document.createElement('span');
+ s.className='star';s.textContent='✦';
+ s.style.left=Math.random()*100+'vw';
+ s.style.top=Math.random()*100+'vh';
+ s.style.fontSize=(8+Math.random()*12)+'px';
+ s.style.animationDelay=Math.random()*3+'s';
+ document.getElementById('stars').appendChild(s);
+}
+</script>
+</body>
+</html>
